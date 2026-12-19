@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marvellous FullStack Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+
+        header {
+            background-color: #0f172a;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .portal-label {
+            background-color: #1e293b;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Card Design */
+
+        .card {
+            background-color: white;
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        /* Input Fields */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #f8fafc;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        /* Buttons */
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.92);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-add {
+            background-color: #2563eb;
+        }
+
+        .btn-display {
+            background-color: #0d9488;
+        }
+
+        .btn-search {
+            background-color: #475569;
+        }
+
+        .btn-update {
+            background-color: #d97706;
+        }
+
+        .btn-delete {
+            background-color: #dc2626;
+        }
+
+        .btn-clear {
+            background-color: #e2e8f0;
+            color: #334155;
+        }
+
+        /* Server Response */
+
+        .response-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        #statusBadge {
+            background-color: #f1f5f9;
+            color: #64748b;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        #serverOutput {
+            background-color: #0f172a;
+            color: #86efac;
+            padding: 22px;
+            border-radius: 10px;
+            min-height: 160px;
+            max-height: 400px;
+            overflow: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            padding: 15px 20px 30px;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .button-group button {
+                flex: 1 1 40%;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .page-heading h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+
+<header>
+    <div>
+        <h1>Marvellous Tech</h1>
+        <p>FullStack Management Portal</p>
+    </div>
+
+    <div class="portal-label">
+        Batch Management System
+    </div>
+</header>
+
+<!-- Main Container -->
+
+<main class="container">
+
+    <div class="page-heading">
+        <h2>Batch Management Dashboard</h2>
+        <p class="description">
+            Create, manage and monitor your training batches.
+        </p>
+    </div>
+
+    <!-- Batch Information Card -->
+
+    <section class="card">
+
+        <h3>Batch Information</h3>
+
+        <p class="card-description">
+            Enter batch details to perform CRUD operations.
+        </p>
+
+        <div class="form-group">
+            <label for="batchId">Batch ID</label>
+
+            <input
+                    id="batchId"
+                    type="text"
+                    placeholder="Enter MongoDB Batch ID">
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="batchName">Batch Name</label>
+
+                <input
+                        id="batchName"
+                        type="text"
+                        placeholder="e.g. Java Full Stack">
+            </div>
+
+            <div class="form-group">
+                <label for="batchFees">Batch Fees (₹)</label>
+
+                <input
+                        id="batchFees"
+                        type="number"
+                        min="0"
+                        step="1"
+                        placeholder="e.g. 15000">
+            </div>
+
+        </div>
+
+        <!-- CRUD Buttons -->
+
+        <div class="button-group">
+
+            <button class="btn-add" onclick="addBatch()">
+                + Add Batch
+            </button>
+
+            <button class="btn-display" onclick="getBatches()">
+                Display All
+            </button>
+
+            <button class="btn-search" onclick="getBatch()">
+                Search Batch
+            </button>
+
+            <button class="btn-update" onclick="updateBatch()">
+                Update Batch
+            </button>
+
+            <button class="btn-delete" onclick="deleteBatch()">
+                Delete Batch
+            </button>
+
+            <button class="btn-clear" onclick="clearFields()">
+                Clear
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Server Response Card -->
+
+    <section class="card">
+
+        <div class="response-header">
+            <h3>Server Response</h3>
+            <span id="statusBadge">Ready</span>
+        </div>
+
+        <pre id="serverOutput">Waiting for an operation...</pre>
+
+    </section>
+
+</main>
+
+<footer>
+    &copy; 2026 Marvellous Tech |
+    Batch Management System
+</footer>
+
+<script>
+
+    const URL = "/batches";
+
+    // Create -> POST
+
+    async function addBatch() {
+
+        let batch = getBatchDetails();
+
+        if (batch === null) {
+            return;
+        }
+
+        try {
+
+            let response = await fetch(URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(batch)
+            });
+
+            await showResponse(response);
+
+        } catch (error) {
+            showError(error.message);
+        }
+    }
+
+    // Read All -> GET
+
+    async function getBatches() {
+
+        try {
+
+            let response = await fetch(URL);
+
+            await showResponse(response);
+
+        } catch (error) {
+            showError(error.message);
+        }
+    }
+
+    // Search By ID -> GET
+
+    async function getBatch() {
+
+        let id = getBatchId();
+
+        if (!id) {
+            return;
+        }
+
+        try {
+
+            let response = await fetch(
+                URL + "/id/" + encodeURIComponent(id)
+            );
+
+            await showResponse(response);
+
+        } catch (error) {
+            showError(error.message);
+        }
+    }
+
+    // Update -> PUT
+
+    async function updateBatch() {
+
+        let id = getBatchId();
+
+        if (!id) {
+            return;
+        }
+
+        let batch = getBatchDetails();
+
+        if (batch === null) {
+            return;
+        }
+
+        try {
+
+            let response = await fetch(
+                URL + "/id/" + encodeURIComponent(id), {
+
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(batch)
+                });
+
+            await showResponse(response);
+
+        } catch (error) {
+            showError(error.message);
+        }
+    }
+
+    // Delete -> DELETE
+
+    async function deleteBatch() {
+
+        let id = getBatchId();
+
+        if (!id) {
+            return;
+        }
+
+        let confirmation = confirm(
+            "Are you sure you want to delete this batch?"
+        );
+
+        if (!confirmation) {
+            return;
+        }
+
+        try {
+
+            let response = await fetch(
+                URL + "/id/" + encodeURIComponent(id), {
+
+                    method: "DELETE"
+                });
+
+            await showResponse(response);
+
+        } catch (error) {
+            showError(error.message);
+        }
+    }
+
+    // Get and Validate Batch Details
+
+    function getBatchDetails() {
+
+        let name = document
+            .getElementById("batchName").value.trim();
+
+        let feesInput = document
+            .getElementById("batchFees").value;
+
+        let fees = Number(feesInput);
+
+        if (name === "") {
+
+            showError("Please enter the batch name.");
+            return null;
+        }
+
+        if (feesInput === "" ||
+            !Number.isInteger(fees) ||
+            fees < 0 ||
+            fees > 2147483647) {
+
+            showError("Please enter valid batch fees.");
+            return null;
+        }
+
+        return {
+            name: name,
+            fees: fees
+        };
+    }
+
+    // Get and Validate Batch ID
+
+    function getBatchId() {
+
+        let id = document
+            .getElementById("batchId").value.trim();
+
+        if (id === "") {
+            showError("Please enter the Batch ID.");
+            return null;
+        }
+
+        return id;
+    }
+
+    // Display Server Response
+
+    async function showResponse(response) {
+
+        let data = await response.text();
+
+        let output = document
+            .getElementById("serverOutput");
+
+        let badge = document
+            .getElementById("statusBadge");
+
+        // Format JSON Response
+
+        try {
+            data = JSON.stringify(
+                JSON.parse(data), null, 4
+            );
+        } catch (error) {
+            // Keep the original plain text response
+        }
+
+        output.textContent =
+            "Status Code: " + response.status +
+            "\n\n" + (data || "No response body.");
+
+        if (response.ok) {
+
+            badge.textContent =
+                "Success - " + response.status;
+
+            badge.style.backgroundColor = "#dcfce7";
+            badge.style.color = "#166534";
+            output.style.color = "#86efac";
+
+        } else {
+
+            badge.textContent =
+                "Error - " + response.status;
+
+            badge.style.backgroundColor = "#fee2e2";
+            badge.style.color = "#991b1b";
+            output.style.color = "#fca5a5";
+        }
+    }
+
+    // Display Error Message
+
+    function showError(message) {
+
+        let output = document
+            .getElementById("serverOutput");
+
+        let badge = document
+            .getElementById("statusBadge");
+
+        output.textContent = "Error: " + message;
+        output.style.color = "#fca5a5";
+
+        badge.textContent = "Error";
+        badge.style.backgroundColor = "#fee2e2";
+        badge.style.color = "#991b1b";
+    }
+
+    // Clear Input Fields
+
+    function clearFields() {
+
+        document.getElementById("batchId").value = "";
+        document.getElementById("batchName").value = "";
+        document.getElementById("batchFees").value = "";
+
+        let output = document
+            .getElementById("serverOutput");
+
+        let badge = document
+            .getElementById("statusBadge");
+
+        output.textContent = "Waiting for an operation...";
+        output.style.color = "#86efac";
+
+        badge.textContent = "Ready";
+        badge.style.backgroundColor = "#f1f5f9";
+        badge.style.color = "#64748b";
+    }
+
+</script>
+
+</body>
+
+</html>
